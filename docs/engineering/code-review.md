@@ -78,7 +78,7 @@ Both work, and the skill does not decide for you. Per-ticket keeps each diff sma
 
 **Can I trust the findings?**
 
-Not without checking. Sub-agent output is a hypothesis, not evidence: one team reported a dozen breaking changes that prose-based reviews had waved through. The skill keeps the three reports separate and only applies lead judgment within Health Regression, so a finding can still cite the wrong location or overstate an impact. Read the evidence on each finding before acting on it. Every finding carries a checkable anchor: a standards rule or smell hunk, a spec line, or a diff fact plus repository evidence and proof status.
+Not without checking. Sub-agent output is a hypothesis, not evidence: one team reported a dozen breaking changes that prose-based reviews had waved through. The lead checks each proposed blocker against the reviewed commit and keeps the three reports separate. A reviewer may cite the wrong location or overstate an impact. Read the evidence on each finding before acting on it. Every finding carries a checkable anchor: a standards rule or smell hunk, a spec line, or a diff fact plus repository evidence and proof status.
 
 **Why does it find new problems every single time I run it?**
 
@@ -86,7 +86,15 @@ Each fix adds new code to review, and the judgement-call half of the Standards a
 
 **What happens to a suggestion that can wait?**
 
-The lead records a decision and reason in the report. It might fix something small in the current PR, record it in `FUTURES.md`, open or link a tracker issue, ask you for a decision, or explain why it takes no action. The lead needs authorization for edits and new issues. On re-review, it checks prior blockers against the latest commit and carries accepted limitations forward unless new evidence changes the assessment.
+The lead records a decision and reason in the report. It can:
+
+- Make a small, in-scope fix in the current PR.
+- Record the work in the repo's follow-up location, such as `FUTURES.md`.
+- Open or link a tracker issue.
+- Ask you for a decision.
+- Explain why it takes no action.
+
+The lead needs authorization for edits and new issues. On re-review, it checks prior blockers against the latest commit and carries accepted limitations forward unless new evidence changes the assessment.
 
 **Does it review my uncommitted work?**
 
