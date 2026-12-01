@@ -89,6 +89,12 @@ For a small docs-only or similarly low-risk diff, direct inspection may exhaust 
 
 Issue all applicable sub-agent calls together, in the foreground, and aggregate the reports they return. In Codex, pass `fork_turns: "none"` and `model: "gpt-6-luna"` explicitly in each `spawn_agent` call. If the user requests a different review model, pass that model instead.
 
+Include this disposition rubric in every sub-agent prompt, alongside the axis-specific evidence requirements. Label each item separately.
+
+- **Blocker**: Evidence establishes a violated requirement, an applicable mandatory repository rule breach, or a material regression caused by the diff. Give the reviewed commit, affected location, triggering conditions, expected and actual behavior, and strongest evidence. For a rule breach, cite the rule and the conflicting hunk. Source or failure-path proof can suffice when it establishes the consequence.
+- **Observation**: A relevant tradeoff, limitation, or possible risk whose blocking impact has not been established. State what the evidence shows and, where useful, what would change the assessment.
+- **Suggested follow-up**: A concrete improvement that can be handled separately from merge. State the concern, evidence, proposed action, and why it can wait.
+
 **Standards sub-agent prompt** should include:
 
 - The full diff command and commit list.
@@ -115,11 +121,20 @@ If the harness supports multiple reviewers within one axis, give them this same 
 
 ### 6. Aggregate
 
-Present the reports under `## Standards`, `## Spec`, and `## Health Regression`. Keep the axes separate and do not rerank findings across them. Within Health Regression, the lead may lightly clean or omit unsupported comments after preserving any material disagreement.
+Present the reports under `## Standards`, `## Spec`, and `## Health Regression`. Keep the axes separate. The lead checks each proposed blocker against the pinned head and records why any material disagreement changes its disposition. On a re-review, mark prior blockers resolved, still blocking, or accepted by the maintainer. Reopen an accepted limitation only when new evidence shows a violated requirement or material regression.
+
+For each suggested follow-up, the lead records a decision and a short reason in the report, with a link to any edit, tracking entry, or existing issue. Choose based on scope, impact, effort, and evidence:
+
+- Make a small, in-scope fix in the current PR when authorized and verifiable.
+- Record the work in the repo's existing follow-up location, such as `FUTURES.md`, or open or link a tracker issue when authorized.
+- Ask the maintainer when a scope or ownership decision is needed. State the decision still pending.
+- Take no action if the suggestion is minor, redundant, or unsupported. Give the reason.
+
+Account for every suggested follow-up, including duplicates grouped under the same decision. If the lead changes the PR, verify the new head and revisit affected review conclusions.
 
 When no health regression survives the bounded checks, say: "No diff-attributable maintainability, verification, or reasoning regressions found within the bounded checks performed." Then name any limitation that left a material safety assumption unproved.
 
-End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Do not calculate a health score or pick a single winner across axes.
+Close with counts by disposition and the most consequential item within each axis, plus any unresolved blockers and verification gaps. Merge readiness is separate from the counts. If merge is authorized, follow the maintainer's merge rule and verify required checks and approvals on the latest head. Merge only through repository protections.
 
 ## Why three axes
 

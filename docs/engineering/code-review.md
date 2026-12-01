@@ -2,7 +2,7 @@
 
 `code-review` reviews the diff between `HEAD` and a fixed point you name (a commit, a branch, a tag, `main`, `HEAD~5`) along three axes. **Standards** asks whether the code follows how this repo writes code. **Spec** asks whether the code does what the originating issue or [spec](https://www.aihero.dev/ai-coding-dictionary/spec) asked for. **Health Regression** asks whether the change made the repository materially harder to maintain, verify, or reason about. Each axis runs in its own [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) so it does not inherit sibling conclusions. In Codex, each review sub-agent starts without the parent conversation and uses GPT-6 Luna by default. You can request a different review model.
 
-The three axes are never merged or re-ranked across one another. The report ends with a worst issue *per axis* and refuses to name a single winner. Code can pass Standards and Spec while still adding a second source of truth, hidden ordering state, or a verification loop that became materially broader. A blended verdict lets a passing axis hide a failing one.
+The report keeps the three axes separate. Each item is labelled as an evidence-backed blocker, an observation, or a suggested follow-up. The lead records what it decided to do about each follow-up and why.
 
 ## When to reach for it
 
@@ -82,7 +82,11 @@ Not without checking. Sub-agent output is a hypothesis, not evidence: one team r
 
 **Why does it find new problems every single time I run it?**
 
-Each fix adds new code to review, and the judgement-call half of the Standards axis gives different results from run to run. One reader described the loop: "/code-review and /improve-code-architecture always find new stuff every time. I implement fixes, rerun these skills, and again and again." There is no convergence guarantee. Treat a pass as a list of leads. Act on the ones with a cited rule behind them, then stop. Do not run it in a loop until it comes back clean, because it never will.
+Each fix adds new code to review, and the judgement-call half of the Standards axis gives different results from run to run. One reader described the loop: "/code-review and /improve-code-architecture always find new stuff every time. I implement fixes, rerun these skills, and again and again." There is no convergence guarantee. Resolve evidence-backed blockers and decide what to do about each follow-up. A review can be complete with observations still on the report.
+
+**What happens to a suggestion that can wait?**
+
+The lead records a decision and reason in the report. It might fix something small in the current PR, record it in `FUTURES.md`, open or link a tracker issue, ask you for a decision, or explain why it takes no action. The lead needs authorization for edits and new issues. On re-review, it checks prior blockers against the latest commit and carries accepted limitations forward unless new evidence changes the assessment.
 
 **Does it review my uncommitted work?**
 
@@ -94,7 +98,7 @@ No. It diffs `<fixed-point>...HEAD`. The three-dot form measures from the merge-
 - The report arrives as three separate blocks under `## Standards`, `## Spec`, and `## Health Regression`, not one merged list.
 - Every Standards finding names either a rule in one of your repo's files or one of the twelve smells, with the hunk quoted; every Spec finding quotes a line of the spec.
 - Every Health Regression finding separates the diff fact, repository evidence, interpretation, proof status, and limitations, or the axis reports a clean bounded result.
-- The closing summary gives a worst issue per axis, no numeric health score, and no overall winner.
+- The closing summary separates unresolved blockers from observations and follow-ups. Every follow-up has a decision and a reason.
 - With no spec available, the Spec block says so instead of listing requirements it inferred from the code.
 
 ## Where it fits
