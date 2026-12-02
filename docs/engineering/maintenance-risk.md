@@ -18,6 +18,8 @@ Type `/maintenance-risk`, or the [agent](https://www.aihero.dev/ai-coding-dictio
 
 ## Prerequisites
 
+The survey uses the shared runner from the installed skills package. If that runner or its runtime is missing, the skill reports the gap instead of treating it as an absent analysis result.
+
 The target must be a Git repository for evolutionary evidence. Omen is optional: when it is already installed, the survey uses its machine-readable complexity, hotspot, dependency, and dead-code analyzers. Missing tools become explicit unavailable capabilities rather than invented findings.
 
 An existing `graphify-out/graph.json` is reused for dependency evidence. The survey writes its JSON artifact to the OS temp directory, not into the repository being measured.

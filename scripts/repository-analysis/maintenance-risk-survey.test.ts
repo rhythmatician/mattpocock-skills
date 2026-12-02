@@ -75,6 +75,7 @@ test("surveys maintenance risk through measured repository history", async () =>
     repositoryPath,
     depth: "quick",
     outputPath,
+    omenExecutable: "definitely-not-a-real-omen",
   });
 
   assert.equal(result.status, "partial");
@@ -134,6 +135,7 @@ test("reports unavailable Git as partial evidence", async () => {
     repositoryPath: createRepository(),
     depth: "quick",
     gitExecutable: "definitely-not-a-real-git",
+    omenExecutable: "definitely-not-a-real-omen",
   });
 
   assert.equal(result.status, "partial");
@@ -190,18 +192,18 @@ test("CLI writes evidence without flooding stdout", () => {
     ],
     { encoding: "utf8" },
   );
-  assert.equal(execution.status, 2);
   const stdout = execution.stdout;
   const receipt = JSON.parse(stdout) as {
     outputPath: string;
     status: string;
   };
 
-  assert.equal(receipt.status, "partial");
+  assert.ok(receipt.status === "partial" || receipt.status === "complete");
+  assert.equal(execution.status, receipt.status === "complete" ? 0 : 2);
   assert.equal(receipt.outputPath, outputPath);
   assert.ok(stdout.length < 1_000);
   assert.equal("evidence" in receipt, false);
-  assert.equal(JSON.parse(readFileSync(outputPath, "utf8")).status, "partial");
+  assert.equal(JSON.parse(readFileSync(outputPath, "utf8")).status, receipt.status);
 });
 
 test("refuses to write audit evidence into the target repository", async () => {
@@ -375,6 +377,7 @@ test("large tracked changes do not discard usable history evidence", async () =>
   const result = await surveyMaintenanceRisk({
     repositoryPath,
     depth: "quick",
+    omenExecutable: "definitely-not-a-real-omen",
   });
 
   assert.equal(result.status, "partial");

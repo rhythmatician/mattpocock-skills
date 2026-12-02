@@ -39,6 +39,10 @@ For sustained improvements, the skill hands off a frozen [harness](https://www.a
 
 ## Common questions
 
+**What if the survey runner is unavailable?**
+
+The skill reports the missing shared runner or runtime as a capability gap before attempting the survey. It does not install dependencies during the audit.
+
 **Will it make every human check automated?**
 
 No. It automates cheap, deterministic setup and evidence collection around the judgment. A genuinely experiential decision remains human.

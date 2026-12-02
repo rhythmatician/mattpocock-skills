@@ -5,6 +5,8 @@ description: Diagnose time to trustworthy engineering feedback. Use for slow edi
 
 # Feedback Loop Health
 
+Before the survey, resolve this `SKILL.md` real path and run the shared `repository-analysis:preflight` from its ancestor skills package with `feedback-loop-health:survey,feedback-loop-health:run`. Use its `root`; record an unavailable result as a `harness-gap` and do not install dependencies.
+
 Measure the whole path from a change to a trustworthy verdict. A fast command is not a healthy loop when it provides weak confidence, and a fast build is not healthy when a reviewer still waits or performs substantial ceremony before the behavior is observable.
 
 Keep these milestones separate throughout the investigation:
