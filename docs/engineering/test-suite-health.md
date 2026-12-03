@@ -18,6 +18,8 @@ Type `/test-suite-health`, or the [agent](https://www.aihero.dev/ai-coding-dicti
 
 ## Prerequisites
 
+The survey checks the installed skills package for its shared runner and runtime before collecting evidence. If either is missing, the report identifies the capability gap.
+
 The repository needs an existing test suite and a runnable test command for dynamic evidence. The cheap survey can still inventory a broken or partially configured suite, but unavailable runners and tools remain explicit capability gaps.
 
 Mutation, seeded ordering, pairwise generation, and fault injection use established tools already available in the target ecosystem. The audit does not invent replacements for them.

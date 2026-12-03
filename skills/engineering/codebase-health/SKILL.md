@@ -36,6 +36,11 @@ Record one snapshot before dispatch:
 ```
 
 Use the shared TypeScript repository-analysis substrate when it is available to establish repository state and discover existing survey artifacts. Reuse a normalized artifact only when its repository root, HEAD, dirty state, state identity, diagnostic, and schema version match this run; record rejected artifacts and the mismatch. Never rerun an expensive analyzer merely to change presentation.
+Before dispatch, resolve this `SKILL.md` real path, walk its parents to the skills `package.json`, then run one preflight from that root:
+```text
+npm --prefix <skills-root> run repository-analysis:preflight -- --skill <real-codebase-health-SKILL.md> --scripts maintenance-risk:survey,test-suite-health:survey,feedback-loop-health:survey
+```
+Read its JSON. It names the reusable skills root, confirms the shared runner, and reports Omen separately. A missing root, script, or `tsx` runtime is one shared actionable harness gap. Do not install anything or make five children rediscover it. Pass the ready root or gap to every child.
 
 Create one fresh evidence directory under the OS temp directory. Child artifacts, task briefs, and normalized returns live there for the life of this run. Do not create a durable health report unless the user asks.
 

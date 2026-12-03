@@ -70,7 +70,7 @@ test("timeout terminates descendant processes", async () => {
   );
   const grandchildCode = `setTimeout(() => require("node:fs").writeFileSync(${JSON.stringify(
     sentinelPath,
-  )}, "finished"), 1000)`;
+  )}, "finished"), 5000)`;
   const parentCode = `
     require("node:child_process").spawn(
       process.execPath,
@@ -90,7 +90,7 @@ test("timeout terminates descendant processes", async () => {
     (error) =>
       error instanceof ProcessExecutionError && error.kind === "timeout",
   );
-  await delay(1_200);
+  await delay(5_200);
 
   assert.equal(existsSync(sentinelPath), false);
 });

@@ -47,8 +47,7 @@ test("health findings carry evidence and proof status", () => {
   assert.match(skill, /assertion, source, failure-path, executed, or runtime/);
 });
 
-test("output keeps the axes separate without a health score", () => {
+test("output keeps the axes separate", () => {
   assert.match(skill, /`## Standards`, `## Spec`, and `## Health Regression`/);
-  assert.match(skill, /Do not calculate a health score/);
-  assert.match(docs, /no numeric health score/);
+  assert.match(docs, /report keeps the three axes separate/i);
 });

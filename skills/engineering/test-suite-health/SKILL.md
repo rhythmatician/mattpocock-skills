@@ -5,6 +5,8 @@ description: Audit confidence in an existing test suite. Use when asked whether 
 
 # Test Suite Health
 
+Before the cheap survey, resolve this `SKILL.md` real path and run the shared `repository-analysis:preflight` from its ancestor skills package with `test-suite-health:survey,test-suite-health:run`. Use its `root`; record an unavailable result as a `harness-gap` and do not install dependencies.
+
 Audit the suite, not the implementation task. The question is: **how much confidence should this suite earn?**
 
 Coverage and a green run are inputs, never verdicts. Prefer measured experiments over inspection, and keep measured behavior separate from interpretation. Do not collapse the result into one score.

@@ -5,6 +5,16 @@ description: "Find empirically risky repository areas from churn, temporal coupl
 
 # Maintenance Risk
 
+## Runner bootstrap
+
+Before the survey, resolve this `SKILL.md` real path and walk its parents to the skills `package.json`. From that root run:
+
+```text
+npm --prefix <skills-root> run repository-analysis:preflight -- --skill <real-SKILL.md> --scripts maintenance-risk:survey
+```
+
+Read its JSON and use `root` for the survey. If it reports unavailable, preserve its reason as the `survey-runner` gap and stop. The preflight distinguishes an optional missing Omen capability from a missing shared runner and never installs either.
+
 Find where repository evidence shows that change is unusually risky, expensive, or confusing. This skill measures risk candidates. It does not treat a score as permission to redesign code.
 
 ## Route the request
