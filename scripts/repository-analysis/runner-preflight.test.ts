@@ -7,15 +7,17 @@ import test from "node:test";
 
 const runner = join(process.cwd(), "scripts/repository-analysis/runner-preflight.cjs");
 
-const fixture = (options: { runtime?: boolean; script?: boolean; sentinel?: boolean; wrapper?: boolean } = {}) => {
+const entryPoint = "scripts/repository-analysis/maintenance-risk-survey.ts";
+const fixture = (options: { runtime?: boolean; script?: boolean; sentinel?: boolean; wrapper?: boolean; entryPoint?: boolean } = {}) => {
   const root = mkdtempSync(join(tmpdir(), "runner-preflight-"));
   const skill = join(root, "skills", "maintenance-risk", "SKILL.md");
   mkdirSync(join(root, "skills", "maintenance-risk"), { recursive: true });
   writeFileSync(skill, "# fixture\n");
-  writeFileSync(join(root, "package.json"), JSON.stringify({ scripts: options.script === false ? {} : { "maintenance-risk:survey": "fixture" } }));
+  writeFileSync(join(root, "package.json"), JSON.stringify({ scripts: options.script === false ? {} : { "maintenance-risk:survey": `node scripts/repository-analysis/run-node-with-userinfo-preflight.cjs node_modules/tsx/dist/cli.mjs ${entryPoint}` } }));
   if (options.sentinel !== false) {
     mkdirSync(join(root, "scripts", "repository-analysis"), { recursive: true });
     writeFileSync(join(root, "scripts", "repository-analysis", "runner-preflight.cjs"), "");
+    if (options.entryPoint !== false) writeFileSync(join(root, entryPoint), "");
     if (options.wrapper !== false) writeFileSync(join(root, "scripts", "repository-analysis", "run-node-with-userinfo-preflight.cjs"), "");
   }
   if (options.runtime !== false) mkdirSync(join(root, "node_modules", "tsx", "dist"), { recursive: true });
@@ -56,4 +58,9 @@ test("preflight rejects a copied skill under an unrelated lookalike package", ()
   const result = run(fixture({ sentinel: false }).skill);
   assert.equal(result.status, "unavailable");
   assert.match(result.reason, /not linked/);
+});
+test("preflight rejects a named script whose entry point is missing", () => {
+  const result = run(fixture({ entryPoint: false }).skill);
+  assert.equal(result.status, "unavailable");
+  assert.deepEqual(result.missingEntryPoints, [entryPoint]);
 });

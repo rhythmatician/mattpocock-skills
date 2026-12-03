@@ -1,4 +1,4 @@
-const { existsSync, realpathSync, readFileSync } = require("node:fs");
+const { existsSync, realpathSync, readFileSync, statSync } = require("node:fs");
 const { dirname, join, resolve } = require("node:path");
 const { spawnSync } = require("node:child_process");
 
@@ -50,14 +50,26 @@ if (root === undefined || packageJson === undefined) {
 
 const requestedScripts = scriptsValue.split(",").filter(Boolean);
 const missingScripts = requestedScripts.filter((name) => packageJson.scripts?.[name] === undefined);
+const missingEntryPoints = new Set();
+for (const name of requestedScripts) {
+  const command = packageJson.scripts[name] ?? "";
+  for (const [, path] of command.matchAll(/(?:^|\s)(scripts\/[^\s&|*]+\.ts)(?=\s|$)/g)) {
+    if (!statSync(join(root, path), { throwIfNoEntry: false })?.isFile()) {
+      missingEntryPoints.add(path);
+    }
+  }
+}
 const missingRuntime = !existsSync(join(root, "node_modules", "tsx", "dist", "cli.mjs"));
 const missingWrapper = !existsSync(join(root, "scripts", "repository-analysis", "run-node-with-userinfo-preflight.cjs"));
-const omen = spawnSync("omen", ["--version"], { encoding: "utf8" });
+const omen = spawnSync("omen", ["--version"], { encoding: "utf8", timeout: 2_000, killSignal: "SIGKILL" });
 const result = {
-  status: missingScripts.length === 0 && !missingRuntime && !missingWrapper ? "ready" : "unavailable",
+  status: missingScripts.length === 0 && missingEntryPoints.size === 0 && !missingRuntime && !missingWrapper
+    ? "ready"
+    : "unavailable",
   root: resolve(root),
   scripts: requestedScripts,
   missingScripts,
+  missingEntryPoints: [...missingEntryPoints],
   missingRuntime: missingRuntime ? "tsx is not installed at the skills package root" : undefined,
   missingWrapper: missingWrapper ? "repository-analysis Node wrapper is missing from the skills package root" : undefined,
   omen: omen.error === undefined && omen.status === 0 ? "available" : "unavailable",
