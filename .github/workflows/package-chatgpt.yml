@@ -1,0 +1,39 @@
+name: Package ChatGPT plugin
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout selected ref
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install packaging dependency
+        run: python -m pip install PyYAML==6.0.3
+
+      - name: Test the ChatGPT packaging target
+        run: python scripts/build-chatgpt-plugin.test.py
+
+      - name: Build and validate plugin
+        run: python scripts/build-chatgpt-plugin.py --source-commit "$GITHUB_SHA" --output "$RUNNER_TEMP/chatgpt-plugin"
+
+      - name: Upload package and compatibility report
+        uses: actions/upload-artifact@v4
+        with:
+          name: chatgpt-plugin-${{ github.sha }}
+          path: ${{ runner.temp }}/chatgpt-plugin/
+          if-no-files-found: error
+          retention-days: 90
