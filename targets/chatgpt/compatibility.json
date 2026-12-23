@@ -1,0 +1,1761 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "skills/engineering/architecture-guardrails": {
+      "status": "Adapted",
+      "reason": "Execution and repository capability gate. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "36da70e8df976bda4e06873a0e5a00202e0c980452624d15cbfb7ded708c1e15",
+        "agents/openai.yaml": "fa60f3735c3c2dee725100c4688bc3bd5a543444cb4135a12b19358d100aaa19"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 3,
+            "end": 4,
+            "lines": []
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@EXECUTION_GATE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Architecture Guardrails\n",
+              "  short_description: Enforce settled architecture decisions\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/ask-matt": {
+      "status": "Adapted",
+      "reason": "This package excludes maintenance-risk, feedback-loop-health, test-suite-health, skill-ecosystem-auditor, implement-spec, chief-of-staff, claude-handoff and git-guardrails-claude-code. Recommend them only as original Codex/Claude workflows, not as installed ChatGPT skills. Codebase-health is partial and Graphify is read-only. Preserve the main flow and route individual tickets through implement when possible. Explicit-only policy retained.",
+      "sourceFiles": {
+        "PHASE-BOUNDARIES.md": "e2c0dc417ff3636e3e4bc10c592f3b4de96bdf0bf3b2bf7df13a2867b44fefcd",
+        "SKILL.md": "2dd98f2a61e9ca15f409632754370af3a41462cabaf335c91b8f6e214be5c61b",
+        "agents/openai.yaml": "bdffbc5a0a99ed1b6ef3253d251d755fd18162b9845972e380007f844b09b05c"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 3,
+            "end": 4,
+            "lines": []
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@This package excludes maintenance-risk, feedback-loop-health, test-suite-health, skill-ecosystem-auditor, implement-spec, chief-of-staff, claude-handoff and git-guardrails-claude-code. Recommend them only as original Codex/Claude workflows, not as installed ChatGPT skills. Codebase-health is partial and Graphify is read-only. Preserve the main flow and route individual tickets through implement when possible.@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Ask Matt\n",
+              "  short_description: Find the right skill or workflow\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/code-review": {
+      "status": "Adapted",
+      "reason": "A supplied PR identifies the fixed point: fetch its base/head and diff/commits; pin the reviewed SHA and confirm the diff is complete enough. Use commit comparisons for other remote refs, not a nonexistent checkout. Keep Standards, Spec and Health Regression separately scoped. If independent agents are unavailable, conduct three separate evidence passes, disclose shared context, and keep the original reporting rubric. The shared survey runners are not bundled; mark unavailable and use only direct inspection or validated existing evidence, never invented measurements.",
+      "sourceFiles": {
+        "SKILL.md": "f6eb8ad7d7e5bbc9fd2857189007deea06a876223e697d93e6d70ff28a916c80",
+        "agents/openai.yaml": "735dc6865f0408ff1993b9aee1e8855d99fb0e339b41fcd5397f8bff130dd814"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: 'Review changes since a fixed point along three independent axes: Standards, Spec, and diff-scoped Health Regression.\n",
+              "  Use for a branch, PR, work in progress, or a review since a commit, branch, tag, or merge-base.'\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@A supplied PR identifies the fixed point: fetch its base/head and diff/commits; pin the reviewed SHA and confirm the diff is complete enough. Use commit comparisons for other remote refs, not a nonexistent checkout. Keep Standards, Spec and Health Regression separately scoped. If independent agents are unavailable, conduct three separate evidence passes, disclose shared context, and keep the original reporting rubric. The shared survey runners are not bundled; mark unavailable and use only direct inspection or validated existing evidence, never invented measurements.@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          },
+          {
+            "start": 11,
+            "end": 12,
+            "lines": [
+              "Run all available axes as **parallel sub-agents** with separate contexts when supported, otherwise run separately inline and report the shared-context limitation. Give them the same pinned diff and commit list, and do not share sibling conclusions before every axis returns.\n"
+            ]
+          },
+          {
+            "start": 89,
+            "end": 90,
+            "lines": [
+              "Issue all applicable sub-agent calls together, in the foreground, and aggregate the reports they return. Use available fresh-context agent settings and honor the user\u2019s model preference where supported; do not assume a specific model alias.\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/codebase-design": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping.",
+      "sourceFiles": {
+        "DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+        "DESIGN-IT-TWICE.md": "a73798d0408a0932cff0cc314ed40aa490e78a93685f21d59b35ff8754ac8845",
+        "SKILL.md": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+        "agents/openai.yaml": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface,\n",
+              "  find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs\n",
+              "  the deep-module vocabulary.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/codebase-health": {
+      "status": "Adapted (limited)",
+      "reason": "This edition has two usable lenses: improve-codebase-architecture (health-lens mode) and knowledge-hygiene. The three empirical lenses are not packaged; explicitly mark each unavailable unless a matching verified normalized report is already supplied by the user. Do not try to resolve package.json/preflight within this standalone plugin or recreate their metrics. Use a pinned remote ref and dirty=unknown for remote-only analysis (do not assert a clean worktree); missing state identity bars artifact reuse. Run the remaining two lenses independently where possible, or separately inline with limitations. Apply original synthesis and reporting, label the result partial, and never clear an unavailable lens. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "6cf8d03a41afcfa0c049e37c1d64cf67a5b8a4240b2d1645720d8a162a7a7790",
+        "agents/openai.yaml": "d20ea250f83dd4a924fb214fee567c93c296abfce09437e60526484517d62afc"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 3,
+            "end": 4,
+            "lines": []
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@This edition has two usable lenses: improve-codebase-architecture (health-lens mode) and knowledge-hygiene. The three empirical lenses are not packaged; explicitly mark each unavailable unless a matching verified normalized report is already supplied by the user. Do not try to resolve package.json/preflight within this standalone plugin or recreate their metrics. Use a pinned remote ref and dirty=unknown for remote-only analysis (do not assert a clean worktree); missing state identity bars artifact reuse. Run the remaining two lenses independently where possible, or separately inline with limitations. Apply original synthesis and reporting, label the result partial, and never clear an unavailable lens.@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          },
+          {
+            "start": 50,
+            "end": 51,
+            "lines": [
+              "Dispatch the two included qualitative lenses as read-only independent passes when possible; record the three omitted empirical lenses as unavailable unless you have matching verified reports. Do not dispatch nonexistent skills.\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Codebase Health\n",
+              "  short_description: Prioritize repository health risks\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/diagnosing-bugs": {
+      "status": "Adapted",
+      "reason": "Execution and repository capability gate.",
+      "sourceFiles": {
+        "SKILL.md": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+        "agents/openai.yaml": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+        "scripts/hitl-loop.template.sh": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or\n",
+              "  reports something broken/throwing/failing/slow.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@EXECUTION_GATE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/domain-architect-interrogator": {
+      "status": "Preserved",
+      "reason": "Original workflow body retained. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "91d8a001240fd0fa28ea09a2f0c57cf2c14a75b5e2e8c20178b4a0dcc0828cb1",
+        "agents/openai.yaml": "bfbf2b7dfe3a1cae600ce31cdf42f371120a79e6fbd730fd1d3b1102dad50d2d"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: 'Interrogate the domain expert (you) about a product design as a senior architect: sea-level goals, ubiquitous\n",
+              "  language, boundary stress tests. Holds the conversation at the domain level and redirects all implementation mechanics.'\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Domain Architect Interrogator\n",
+              "  short_description: Senior-architect interrogation of a product design, held strictly\n",
+              "    at the domain level\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/domain-modeling": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping.",
+      "sourceFiles": {
+        "ADR-FORMAT.md": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
+        "GLOSSARY-FORMAT.md": "21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801",
+        "SKILL.md": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3",
+        "agents/openai.yaml": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md,\n",
+              "  or recording or editing an ADR.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/domain-voice": {
+      "status": "Preserved",
+      "reason": "Original workflow body retained.",
+      "sourceFiles": {
+        "SKILL.md": "0be92f5cde5867d5bd045933be06227569ba943ca0b3dab9aaaaeeb133313320",
+        "agents/openai.yaml": "d045cbd37a560cbd07008a204200ca8bd5eff74eec5092019952509cfb9a83fc"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Hold a design conversation at the domain level, in the product's language and plain words. Use during interviews,\n",
+              "  elicitation, or planning sessions when implementation mechanics start crowding out product decisions, or when the person\n",
+              "  making the decisions thinks in product terms rather than code terms.\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/feedback-loop-health": {
+      "status": "Excluded",
+      "reason": "Shared TypeScript preflight, survey and experiment runner unavailable in a standalone package."
+    },
+    "skills/engineering/graphify": {
+      "status": "Adapted (limited)",
+      "reason": "Read-only existing graph queries; builds, updates, watch, exports, ingestion and runtime installation excluded.",
+      "sourceFiles": {
+        ".graphify_version": "e01697854b7e51396a3b6ee810e19de309965d17d98f59d27140ff25dbed413a",
+        "SKILL.md": "520663054682815e3ec6902b7b83cae4cee92d32c90a32b857808350c96bb256",
+        "agents/openai.yaml": "0d257024ae0147f112dd214795d77fc9c52c284f6b4479b34446035a56d55185",
+        "references/add-watch.md": "848717040e668a37ec5ea3cdf51d4f6cfae124de87086a2403e39880683ff563",
+        "references/exports.md": "048bc0f016d748ffb8e31f868dc33e62030054a0bc346eedf3ffea9d30279482",
+        "references/extraction-spec.md": "32d7decad42d58129c6694ea4e4ce1f72a531bc5161827d2095787e9448735e9",
+        "references/full-build.md": "ea44ed0de9bb5286d47298a7a8ec1dd1681ed8cb8d19331c0dbdda5b7cd712bc",
+        "references/github-and-merge.md": "f843cfb740d3acbbaae94ca5c2a0d3a586dbd9ba957e14ca9f262490e3423627",
+        "references/hooks.md": "633c5c5432acc589b6956db4dd98ac95cc8a9bc288c90e4a9d32df7494da8ee1",
+        "references/query.md": "7aa32fcd5bc8b2c46f73c05c0e975ac25aa0305be87e7cfb292c5b68db5f8675",
+        "references/runtime.md": "f3e16a904b41efcdd7b61ca390f8cae616046406a7d03411c0a40b17b91f73ac",
+        "references/transcribe.md": "7ee7c9944905ba4d2edcd325381c2a90a7c470a742a9fffbf10ce2c774d061d5",
+        "references/update.md": "337a8856189480d7086af1e984815b7a342d61a52167c57141e6d8470e781c15",
+        "references/usage.md": "a388b494047449a4b9a22f5093bf659cd075416ef9bd00520704d8cbd10bf4c3",
+        "references/wayfinder-decisions.md": "6eaf928fbedae91600f10840b7054a51644aeefe318abd22002b7078e3568654"
+      },
+      "deleteFiles": [
+        ".graphify_version",
+        "references/add-watch.md",
+        "references/exports.md",
+        "references/extraction-spec.md",
+        "references/full-build.md",
+        "references/github-and-merge.md",
+        "references/hooks.md",
+        "references/query.md",
+        "references/runtime.md",
+        "references/transcribe.md",
+        "references/update.md",
+        "references/usage.md",
+        "references/wayfinder-decisions.md"
+      ],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Query an existing Graphify graph read-only using source-backed nodes and edges.\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 6,
+            "lines": [
+              "# Graphify (read-only ChatGPT edition)\n"
+            ]
+          },
+          {
+            "start": 7,
+            "end": 8,
+            "lines": [
+              "Query an existing graphify-out/graph.json in the target repository or a user-provided artifact. Resolve the repository/ref or artifact first. If the graph is absent or cannot be read, return control to the owning workflow for ordinary source exploration. Do not build, update, recluster, watch, install Graphify, ingest Wayfinder resolutions, or modify the graph in this edition. Refer explicit requests for those operations to the original Graphify skill in the source fork.\n"
+            ]
+          },
+          {
+            "start": 9,
+            "end": 10,
+            "lines": [
+              "For a query, use the actual node labels to expand the question into up to 12 supported terms, and disclose the chosen terms. Inspect the real JSON data, validate endpoints, and traverse relevant links using available read-only code execution (BFS for nearby context, DFS for a chain; actual paths for path questions). Respect edge direction where present; preserve original edge relation, source location, confidence and EXTRACTED/INFERRED/AMBIGUOUS provenance. Missing or ambiguous evidence is not proof. Do not invent nodes or edges. Report dangling endpoints, self-loops and collapsed edges if found; only claim checks actually performed. If code execution or the full graph is unavailable, bound the answer to verified graph records or return a capability gap rather than simulate traversal.\n"
+            ]
+          },
+          {
+            "start": 11,
+            "end": 63,
+            "lines": [
+              "Return an evidence packet: answer, nodes and edges used, source locations and confidence, ambiguity and missing evidence. Verify decisive claims against source where possible. Wayfinder owns all ticket-state judgments. The query is read-only even in implicit mode. A requested saved answer may be delivered as a separate report, not by changing graph state.\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/grill-with-docs": {
+      "status": "Adapted",
+      "reason": "Load grilling and domain-modeling; use the existing repository documentation convention and verify write capability before promising changes. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+        "agents/openai.yaml": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 3,
+            "end": 4,
+            "lines": []
+          },
+          {
+            "start": 6,
+            "end": 6,
+            "lines": [
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Load grilling and domain-modeling; use the existing repository documentation convention and verify write capability before promising changes.@@REMOTE@@@@ARTIFACT@@\n",
+              "\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Grill with Docs\n",
+              "  short_description: Grill a design and write its docs\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/implement": {
+      "status": "Adapted",
+      "reason": "Execution and repository capability gate. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "483bdc4ccf4ac31d86ac7beeaa0d0db80313e71e120bb8c59b3196ae5decd53d",
+        "agents/openai.yaml": "8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: Implement a piece of work based on a spec or set of tickets.\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@EXECUTION_GATE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Implement\n",
+              "  short_description: Build work from a spec or tickets\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/implement-spec": {
+      "status": "Excluded",
+      "reason": "Requires independent implementers, git worktrees and an integration/merger workflow; not portable to connector-only ChatGPT."
+    },
+    "skills/engineering/improve-codebase-architecture": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping.",
+      "sourceFiles": {
+        "CONNASCENCE.md": "13920c3ba5d78785b3edbb8a72d1badd1e82223507efe344dd55bf85cf121905",
+        "HTML-REPORT.md": "86d43080a793738e6ddbfb027136169832327eda47df2c1a9399fcc4517431b3",
+        "SKILL.md": "e153375d7b4efc561ba856d5d23fd1c886fe3649878897b32d3103dbd5010219",
+        "agents/openai.yaml": "030127e4eebcece7d2197002b25a1e7af3176a81792c276dcf81fa85a83d7800"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Architecture health perspective for codebase-health. Direct invocation scans for deepening opportunities, presents\n",
+              "  a visual HTML report, then grills through the chosen candidate.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/knowledge-hygiene": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping.",
+      "sourceFiles": {
+        "SKILL.md": "292d880b4dbb660acc442c90ef72f4ae3f3156fc8ed3ac6c69271999a9dac20b",
+        "agents/openai.yaml": "aec3a5009f9a01fafecb2b4acc9addb4b0dde57ba8653533377b39178239e1ac"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Repository-knowledge health perspective for codebase-health. Direct invocation audits duplicate authority, stale\n",
+              "  guidance, orphan artifacts, and code/doc source-of-truth splits without rewriting them.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/maintenance-risk": {
+      "status": "Excluded",
+      "reason": "Hard-gated shared TypeScript repository-analysis survey; no manual substitute permitted."
+    },
+    "skills/engineering/pr": {
+      "status": "Preserved",
+      "reason": "Original workflow body retained.",
+      "sourceFiles": {
+        "CREDITS.md": "a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497",
+        "SKILL.md": "ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd",
+        "agents/openai.yaml": "2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Use when writing a PR body.\n"
+            ]
+          },
+          {
+            "start": 8,
+            "end": 9,
+            "lines": [
+              "    url: https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/preserve-futures": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping.",
+      "sourceFiles": {
+        "SKILL.md": "2d6b193c4b6d36b0f8077eaeaf836a9a90816a089d5a5965487886af3868bd83",
+        "agents/openai.yaml": "2904370b1f74b1aac1f7e0b4adbf6785a47ceb074f306dce8aa019ff78f05087"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 0,
+            "end": 0,
+            "lines": [
+              "---\n",
+              "name: preserve-futures\n",
+              "description: Analyze a bounded completed region at a strategic checkpoint to detect concrete optionality loss, preserve non-obvious\n",
+              "  evidence for known future work, and route follow-up work before downstream fan-out multiplies the cost.\n"
+            ]
+          },
+          {
+            "start": 2,
+            "end": 5,
+            "lines": [
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/prototype": {
+      "status": "Adapted",
+      "reason": "Use chat visuals or a disposable artifact if no runnable workspace is available; mark a sketch as non-executable. Never claim a tested prototype when it is not executed.",
+      "sourceFiles": {
+        "LOGIC.md": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+        "SKILL.md": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3",
+        "UI.md": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
+        "agents/openai.yaml": "5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state\n",
+              "  model or logic feels right, or explore what a UI should look like.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Use chat visuals or a disposable artifact if no runnable workspace is available; mark a sketch as non-executable. Never claim a tested prototype when it is not executed.@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/research": {
+      "status": "Adapted",
+      "reason": "Use primary-source web search, connected repository tools or documents inline when no authorized background agent is available. Save the findings as an accessible artifact if a repository write is not authorized; name the actual location.",
+      "sourceFiles": {
+        "SKILL.md": "3298453e14723a95378f18ceee69d93aa90b2dc5662f6ca0ae6dafed8b2e2376",
+        "agents/openai.yaml": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the\n",
+              "  repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background\n",
+              "  agent.\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 6,
+            "lines": [
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Use primary-source web search, connected repository tools or documents inline when no authorized background agent is available. Save the findings as an accessible artifact if a repository write is not authorized; name the actual location.@@REMOTE@@@@ARTIFACT@@\n",
+              "\n",
+              "\n",
+              "When supported, spin up a **background agent** to do the research, so you keep working while it reads. Otherwise perform the research directly. Start it with a fresh context window. In Codex, pass `fork_turns: \"none\"` to `spawn_agent`.\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/retro": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696",
+        "agents/openai.yaml": "cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: Conduct a retrospective on a coding session.\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Retro\n",
+              "  short_description: Conduct a retrospective on a coding session.\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/setup-matt-pocock-skills": {
+      "status": "Adapted",
+      "reason": "In a connector-only session, use repository metadata rather than git remote and confirm the exact target. Prefer a GitHub adapter that names connector operations, while retaining native relationship semantics and fallback text conventions. Show and confirm configuration before writing any docs or labels. If a required operation is unavailable, draft the configuration and list the remaining setup instead of claiming success. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed",
+        "agents/openai.yaml": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939",
+        "domain.md": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
+        "issue-tracker-github.md": "b58021354e5ee83a6f27e5b54d6efd2f6ea309cab0474ec7c117dd6a7a0d5c35",
+        "issue-tracker-gitlab.md": "947602d33a80f98f939fb990995b8f95a3459b114b919c4221d08bd75d7cffe0",
+        "issue-tracker-local.md": "7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e",
+        "triage-labels.md": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: 'Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain\n",
+              "  doc layout. Run once before first use of the other engineering skills.'\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@In a connector-only session, use repository metadata rather than git remote and confirm the exact target. Prefer a GitHub adapter that names connector operations, while retaining native relationship semantics and fallback text conventions. Show and confirm configuration before writing any docs or labels. If a required operation is unavailable, draft the configuration and list the remaining setup instead of claiming success.@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Setup Matt Pocock Skills\n",
+              "  short_description: Configure a repo for the skills\n"
+            ]
+          }
+        ],
+        "issue-tracker-github.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "Issues and specs for this repo live as GitHub issues. Prefer the authorized GitHub connector in ChatGPT. The gh commands below describe operation semantics and are executable only if an authorized gh CLI is actually present. Validate repository identity; preserve native relationships when a supported write exists, otherwise use the documented textual fallbacks and identify the limitation. For graph mode, read native relationships through the connector.\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/skill-ecosystem-auditor": {
+      "status": "Excluded",
+      "reason": "Hard-gated shared integrity checker and evaluation runner outside the skill directory."
+    },
+    "skills/engineering/tdd": {
+      "status": "Adapted",
+      "reason": "Execution and repository capability gate.",
+      "sourceFiles": {
+        "SKILL.md": "acd19daed332ffc09f6dcfa78cfbf88eb1dfd5bc03da5130d24cc6f776400900",
+        "agents/openai.yaml": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+        "mocking.md": "145075daa9558eff1a5e02b1a9df4b61a7b3ef1ab2b106df2fcca9f8681f064f",
+        "tests.md": "6cc5ea936bf1d0d078d7b3a0299627188446b659894c79e651e6a3578993f41f"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Build new behavior test-first. Use for explicit TDD or BDD requests, new features, or protecting established\n",
+              "  behavior; reported bugs and regressions belong to diagnosing-bugs.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@EXECUTION_GATE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/test-suite-health": {
+      "status": "Excluded",
+      "reason": "Shared TypeScript preflight and experiment runner required for trusted evidence."
+    },
+    "skills/engineering/to-spec": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+        "agents/openai.yaml": "1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: 'Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis\n",
+              "  of what you''ve already discussed.'\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: To Spec\n",
+              "  short_description: Turn a conversation into a spec\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/to-tickets": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "56ec23c5b2782785d4e65bff9e315b6d3aeb4ef977c174a219e99489fada1995",
+        "agents/openai.yaml": "21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking\n",
+              "  edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a\n",
+              "  real tracker).\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: To Tickets\n",
+              "  short_description: Split a plan into tracer-bullet tickets\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/triage": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping. Explicit-only policy retained.",
+      "sourceFiles": {
+        "AGENT-BRIEF.md": "7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f",
+        "OUT-OF-SCOPE.md": "1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d",
+        "SKILL.md": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+        "agents/openai.yaml": "2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and\n",
+              "  write agent-ready briefs.\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Triage\n",
+              "  short_description: Move issues through triage roles\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/wayfinder": {
+      "status": "Adapted (limited)",
+      "reason": "Use the actual tracker and preserve its map, types, frontier, claims and decisions. Native relationships require a capability check before creating work; when the tracker adapter permits a text fallback, explicitly identify it and preserve parent and blocking relationships. If background research is unavailable, leave research tickets open or resolve them inline only within the original research exception; never invent a research branch or closure. Graph mode is read-only: use the connector to retrieve actual sub-issues and blockers, including pagination and external blockers; use text relations only if the configured tracker explicitly uses them. Stop at missing relationship data or a cycle. Produce Mermaid or GraphML from verified data; no local gh or graph helper is required. Graphify decision ingestion is unavailable in this edition; report the gap instead of mutating the graph. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "85e4ce2f2f6d8d861829a80fe6e6b4cbe4ead208b355b7fc7a3cdb948f39daa1",
+        "agents/openai.yaml": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073",
+        "scripts/wayfinder_graph.ts": "ba3e5b7a83622c2855e5cd0f88ff3528505f4d4980e6228e662cb235fcdd676a",
+        "tests/test_wayfinder_graph.ts": "93428235228ce91c4da4814c8ffa0fcbed781be3f0b10014345e7136fe1c4996"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your\n",
+              "  issue tracker, and resolve them one at a time until the way to the destination is clear.\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Use the actual tracker and preserve its map, types, frontier, claims and decisions. Native relationships require a capability check before creating work; when the tracker adapter permits a text fallback, explicitly identify it and preserve parent and blocking relationships. If background research is unavailable, leave research tickets open or resolve them inline only within the original research exception; never invent a research branch or closure. Graph mode is read-only: use the connector to retrieve actual sub-issues and blockers, including pagination and external blockers; use text relations only if the configured tracker explicitly uses them. Stop at missing relationship data or a cycle. Produce Mermaid or GraphML from verified data; no local gh or graph helper is required. Graphify decision ingestion is unavailable in this edition; report the gap instead of mutating the graph.@@REMOTE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          },
+          {
+            "start": 93,
+            "end": 103,
+            "lines": [
+              "Read the map and recursively fetch native sub-issues and blocked-by relationships using the authorized tracker connector. Page through complete responses. Include external blockers, verify references, detect cycles, and stop on ambiguous discovery or incomplete relationship evidence. GitHub remains the planning truth. Generate an on-demand Mermaid or GraphML view from these verified records; do not edit the tracker in graph mode. If an authorized local clone and gh/tsx are available, the bundled TypeScript helper is scripts/wayfinder_graph.ts; check its --help for actual arguments. Do not call the nonexistent Python helper.\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Wayfinder\n",
+              "  short_description: Map a large effort as decision tickets\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/engineering/wizard": {
+      "status": "Adapted",
+      "reason": "Generate a user-run script only for the requested authorized procedure, with secret entry local to the user's machine; never ask for credentials in chat, read secret values from existing files, or publish them. Inspect configuration names/templates, not actual secret values. Validate static syntax if shell is available; otherwise disclose unverified status. Do not execute the wizard or irreversible steps.",
+      "sourceFiles": {
+        "SKILL.md": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1",
+        "agents/openai.yaml": "98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83",
+        "template.sh": "6566f147299bc6f1d941e64591ed04385416d543e11f96f564c7228f5018d0ed"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning\n",
+              "  infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off\n",
+              "  migration or cutover. Don't invoke this for steps the agent can perform itself.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Generate a user-run script only for the requested authorized procedure, with secret entry local to the user's machine; never ask for credentials in chat, read secret values from existing files, or publish them. Inspect configuration names/templates, not actual secret values. Validate static syntax if shell is available; otherwise disclose unverified status. Do not execute the wizard or irreversible steps.@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/in-progress/chief-of-staff": {
+      "status": "Excluded",
+      "reason": "Requires persistent background subagent orchestration and shared session wiki; retain in its original harness."
+    },
+    "skills/in-progress/claude-handoff": {
+      "status": "Excluded",
+      "reason": "Requires Claude Code background process and agent registry."
+    },
+    "skills/in-progress/loop-me": {
+      "status": "Adapted",
+      "reason": "Use a user-designated writable project or saved document for the workflow specs and NOTES.md. If none exists, keep the draft in chat and ask where to persist it; do not silently create local-only state. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "e44d1cc3e760fb86ac42964c2a5f1fcac511715db50fb375f3f7be814de1eaa7",
+        "agents/openai.yaml": "b66fa10079957051be6a812f45e55b67ac394b71d5ba88349962b4c9205802c3"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 3,
+            "end": 5,
+            "lines": []
+          },
+          {
+            "start": 6,
+            "end": 6,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Use a user-designated writable project or saved document for the workflow specs and NOTES.md. If none exists, keep the draft in chat and ask where to persist it; do not silently create local-only state.@@ARTIFACT@@\n",
+              "\n",
+              "Invocation argument: A workflow to design, or nothing to go find one\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Loop Me\n",
+              "  short_description: Spec the workflows you want to build\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/in-progress/setup-ts-deep-modules": {
+      "status": "Adapted",
+      "reason": "Execution and repository capability gate. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "29acca66ac99d4532e2a6f0370d8125d7cba1e87c9ac66573203c75189d3e6c7",
+        "agents/openai.yaml": "159f680217d50747702620c05fd65734a152185b3219a8ca5ee4630878a354fa",
+        "dependency-cruiser.config.cjs": "3c4973bec69f73b2117654abf9e666a7c28665b213be20e6d39869e29842428e"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in\n",
+              "  subfolders and reachable only through its entry-point files. User-invoked.\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@EXECUTION_GATE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Setup TS Deep Modules\n",
+              "  short_description: Enforce deep TypeScript modules\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/in-progress/software-factory": {
+      "status": "Preserved",
+      "reason": "Original workflow body retained. Explicit-only policy retained.",
+      "sourceFiles": {
+        "EXAMPLE-TASKS.md": "31c73748cd47b040fb11737f47634bba63b32cc6680000a9b22b6bc898155e49",
+        "GIT-HOSTS.md": "f6b453cd0b1601c329dcfbffcb4added077683a4b777c819530ff0a940b1147f",
+        "OBSERVABILITY-PLATFORMS.md": "c3bd68e1bd105ccdda407a7aa909807131a20117bbf510d1ad0cfefffa25cb4c",
+        "RUNNERS.md": "85aacfb9acac67948c1659562d60b52c2a13936faddd24de26c9094b35ff70e7",
+        "SKILL.md": "567326e926d5bab0548aad11effaa6aef3d4dfa1ed385af22413628f49a48285",
+        "TICKET-TRACKERS.md": "4b68a198d6c1a6d47f9ad7eb1f02cc3e60778a2b1610f8b2ac23f72230d575b2"
+      },
+      "deleteFiles": [],
+      "addFiles": {
+        "agents/openai.yaml": "policy:\n  allow_implicit_invocation: false\n"
+      },
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: 'Shared language for designing a software factory: the tasks it runs and the services it plugs into.'\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/in-progress/writing-beats": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "a96abafa2372eede8267d770138b322d6125da8adaa7ccf0a5e08e4ee13ee71e",
+        "agents/openai.yaml": "ddaef01da61d8e3c5f482c4403033c20cf5823f08a1dbf1d4c871670831d01e2"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 3,
+            "end": 4,
+            "lines": []
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Writing Beats\n",
+              "  short_description: Assemble raw material into beats\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/in-progress/writing-fragments": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "298b0edd23df229183630de592ed8aa4289233560f2040691f6eb77caeaad4ea",
+        "agents/openai.yaml": "81167f25ee8ea1bb4b4958f12b6702ea972ad31b05e03ec91e39fa4bae0c2641"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: 'Writing, explore: mine raw fragments, no structure yet.'\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Writing Fragments\n",
+              "  short_description: Mine raw writing fragments\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/in-progress/writing-shape": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "f5e6c57bdd85178ace4a260c92f46da6b64ddee18215b461d875739c68976f72",
+        "agents/openai.yaml": "56de45430e23104ff178415f5ecf7821d51a9cfabd8814b1607ebf39da2ef5cd"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: 'Writing, exploit: shape raw material into an article, paragraph by paragraph.'\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Writing Shape\n",
+              "  short_description: Shape raw material into an article\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/misc/git-guardrails-claude-code": {
+      "status": "Excluded",
+      "reason": "Installs Claude-specific PreToolUse hooks; no equivalent enforcement in ChatGPT."
+    },
+    "skills/misc/migrate-to-shoehorn": {
+      "status": "Adapted",
+      "reason": "Execution and repository capability gate.",
+      "sourceFiles": {
+        "SKILL.md": "de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72",
+        "agents/openai.yaml": "395c2db852e66a199f1cd07f7ed92d66cb6f0787460c5475926f1a5e778b699d"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn,\n",
+              "  wants to replace `as` in tests, or needs partial test data.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@EXECUTION_GATE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/misc/scaffold-exercises": {
+      "status": "Adapted",
+      "reason": "Execution and repository capability gate.",
+      "sourceFiles": {
+        "SKILL.md": "75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9",
+        "agents/openai.yaml": "525b33913340bea7947ad2de17f2a7c5fb94be543345fe80ae753b9a44ba601d"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use\n",
+              "  when user wants to scaffold exercises, create exercise stubs, or set up a new course section.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@EXECUTION_GATE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/misc/setup-pre-commit": {
+      "status": "Adapted",
+      "reason": "Execution and repository capability gate.",
+      "sourceFiles": {
+        "SKILL.md": "c9819d7f1e3b198064edc1faa3154224ed67395e9f07f5d3cea4b67cf0a11a98",
+        "agents/openai.yaml": "acf41db398c5c43afe504008bb7d615a97b6498b0f1f6c5b2395254c0bfb57d1"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use\n",
+              "  when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@REMOTE@@@@EXECUTION_GATE@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/productivity/grill-me": {
+      "status": "Adapted",
+      "reason": "Load grilling and conduct the interview in chat. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+        "agents/openai.yaml": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 3,
+            "end": 4,
+            "lines": []
+          },
+          {
+            "start": 6,
+            "end": 6,
+            "lines": [
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Load grilling and conduct the interview in chat.@@ARTIFACT@@\n",
+              "\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Grill Me\n",
+              "  short_description: Sharpen a plan through interview\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/productivity/grilling": {
+      "status": "Adapted",
+      "reason": "Ask frontier questions in chat or the available user-input tool. If no background agent is available, gather facts directly before asking dependent questions; do not ask the user for discoverable facts.",
+      "sourceFiles": {
+        "SKILL.md": "331a2761ba83ab4044c04b58fd4fd74c67d9533d12adffe366b068362e08ca67",
+        "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking,\n",
+              "  or uses any 'grill' trigger phrases.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Ask frontier questions in chat or the available user-input tool. If no background agent is available, gather facts directly before asking dependent questions; do not ask the user for discoverable facts.@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/productivity/handoff": {
+      "status": "Adapted",
+      "reason": "Instead of assuming the user's OS temp directory is accessible, create a user-accessible saved Markdown artifact or provide a copyable handoff in chat; do not launch another session unless a real supported mechanism is available and authorized. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3",
+        "agents/openai.yaml": "5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 3,
+            "end": 5,
+            "lines": []
+          },
+          {
+            "start": 7,
+            "end": 8,
+            "lines": [
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Instead of assuming the user's OS temp directory is accessible, create a user-accessible saved Markdown artifact or provide a copyable handoff in chat; do not launch another session unless a real supported mechanism is available and authorized.@@ARTIFACT@@\n",
+              "\n",
+              "Invocation argument: What will the next session be used for?\n",
+              "\n",
+              "\n",
+              "Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save as an accessible handoff artifact; a remote sandbox is not the user's OS temporary directory.\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Handoff\n",
+              "  short_description: Compact a conversation into a handoff\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/productivity/show-me": {
+      "status": "Adapted",
+      "reason": "Render a concise Markdown/Mermaid diagram in chat, or create an accessible HTML artifact when needed. Do not call open_in_codex on ChatGPT; verify the preview/download path before reporting it. Explicit-only policy retained.",
+      "sourceFiles": {
+        "ATTRIBUTION.md": "6eee9fc70315047c1843c43f5adad9002d929c0447252fdcb99f0ebc70832c9a",
+        "LICENSE": "5f13c18ea00ea5c1384f41745feeca774079164f7f59a92e4ac0899ad217b26f",
+        "SKILL.md": "4377487ca12baa5458b5d44f75f575d789895a08eb7fe7aeb01f018fffcd3d3a",
+        "agents/openai.yaml": "f97de830e314ee6be3d248cde64309d0401fe863043274434c1240b3e2154179"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML\n",
+              "  artifacts.\n"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Render a concise Markdown/Mermaid diagram in chat, or create an accessible HTML artifact when needed. Do not call open_in_codex on ChatGPT; verify the preview/download path before reporting it.@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Show me\n",
+              "  short_description: Explain a topic with concise visuals\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/productivity/teach": {
+      "status": "Adapted",
+      "reason": "Use the current chat/project as the lesson workspace. Use available saved artifacts or project files for durable learning records only when authorized. Do not assume access to local files. Explicit-only policy retained.",
+      "sourceFiles": {
+        "GLOSSARY-FORMAT.md": "9b99859ec28437668130d8f2ce5a342938970f8a1ed4fd38c3eab4f4b5fff210",
+        "LEARNING-RECORD-FORMAT.md": "701fa34b6748aa89e6c960ffb815257f481a7d77fb2900f9028f7edf3fdd6052",
+        "MISSION-FORMAT.md": "8cacbb3c0644d3ae0ea4965564797099401a6930a23f7cf462918576587f2418",
+        "RESOURCES-FORMAT.md": "e9cacf34026e11a8d1c8f9de88abe5bcbf654f4ebdb25cae8c0de0d5f48f44ec",
+        "SKILL.md": "550482c2d674b085c9043b87bfdc14a8f2ec453c736119e7fcbb1e9332bffeba",
+        "agents/openai.yaml": "5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 3,
+            "end": 5,
+            "lines": []
+          },
+          {
+            "start": 6,
+            "end": 6,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@Use the current chat/project as the lesson workspace. Use available saved artifacts or project files for durable learning records only when authorized. Do not assume access to local files.@@ARTIFACT@@\n",
+              "\n",
+              "Invocation argument: What would you like to learn about?\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Teach\n",
+              "  short_description: Learn a concept in a guided workspace\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/productivity/to-questionnaire": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
+        "agents/openai.yaml": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 3,
+            "end": 4,
+            "lines": []
+          },
+          {
+            "start": 5,
+            "end": 5,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: To Questionnaire\n",
+              "  short_description: Front-load questions into a doc for someone to answer\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/productivity/unslop": {
+      "status": "Preserved",
+      "reason": "Original workflow body retained.",
+      "sourceFiles": {
+        "SKILL.md": "181883e539caec8258ec9129e3ba5f133409144a2cbf2aa361158ab94cfc3441"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {}
+    },
+    "skills/productivity/wait-what": {
+      "status": "Preserved",
+      "reason": "Original workflow body retained. Explicit-only policy retained.",
+      "sourceFiles": {
+        "SKILL.md": "d961bb37defd975c539427edb8f450cdbccdcdd552e213c1ece46676a7970905",
+        "agents/openai.yaml": "b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 4,
+            "lines": [
+              "description: 'Stop. That last message did not land: re-pitch it.'\n"
+            ]
+          }
+        ],
+        "agents/openai.yaml": [
+          {
+            "start": 1,
+            "end": 3,
+            "lines": [
+              "  display_name: Wait What\n",
+              "  short_description: 'Re-pitch that: simpler, with the context I''m missing'\n"
+            ]
+          }
+        ]
+      }
+    },
+    "skills/productivity/writing-for-agents": {
+      "status": "Preserved",
+      "reason": "Original workflow body retained.",
+      "sourceFiles": {
+        "SKILL-MECHANICS.md": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+        "SKILL.md": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+        "agents/openai.yaml": "eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {}
+    },
+    "skills/productivity/writing-sops": {
+      "status": "Adapted",
+      "reason": "Host tool, skill discovery, and artifact mapping.",
+      "sourceFiles": {
+        "SKILL.md": "9443f9d8781d20599424ba6208d4c82d8241ddfb45047015760a53b9acb6739f",
+        "agents/openai.yaml": "b024811c47e4293e1faa1a4aead3400329381d3f65f4e877ebc17a19a5d35203",
+        "references/jgi.md": "4821a560ae47ffda620376a531161cdc1b5f133b5d2c46b77be2e7051525e684"
+      },
+      "deleteFiles": [],
+      "addFiles": {},
+      "edits": {
+        "SKILL.md": [
+          {
+            "start": 2,
+            "end": 3,
+            "lines": [
+              "description: Create or revise practical standard operating procedures for staff, including software operation, office processes,\n",
+              "  and handoffs. Use when documenting a repeatable task or updating an SOP after a workflow changes.\n"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 4,
+            "lines": [
+              "\n",
+              "## ChatGPT portability\n",
+              "\n",
+              "@@COMMON@@@@ARTIFACT@@\n",
+              "\n"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "fragments": {
+    "COMMON": "These portability rules govern any host-specific steps below. Use the active host's available capabilities, never assume a Codex checkout, CLI, or local user filesystem. Follow explicit user and target-repository instructions. Read another named skill's SKILL.md through skill discovery when the host does not have a Skill tool; respect its explicit-only invocation policy. If unavailable, report the gap rather than inventing its result. Delegate only with an available, authorized agent mechanism; otherwise perform a bounded inline pass and disclose that it was not independent. Do not claim a background task, verification, publication, or durable save that did not happen.",
+    "REMOTE": " For remote repositories, resolve the exact owner/repo and ref from context or ask, then use the connected GitHub/GitLab tools for repository files, issues, PRs and CI instead of assuming git or gh is installed. Read AGENTS.md, glossary, ADRs, tracker settings and configured labels from the actual target repository. Prefer native sub-issue/blocking operations where supported. If a write operation is unavailable, use an expressly documented text fallback or stop and identify the missing operation; never claim native edges were created. Do not modify a source repository or remote branch without authorization.",
+    "ARTIFACT": " For conversation-only outputs, use a chat draft or an available saved artifact; for repository artifacts, use the verified target repository and authorized branch. A sandbox file is not a file on the user's machine.",
+    "EXECUTION_GATE": " Execution-dependent: require an actual authorized writable repository environment and applicable verification tools; absent that, provide a plan or draft patch, report the unperformed checks, and stop before claiming implementation or committing. CI evidence must correspond to the exact commit."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jeff-engineering-skills",
+  "description": "ChatGPT-compatible engineering and productivity skills adapted from rhythmatician/mattpocock-skills.",
+  "author": {
+    "name": "Matt Pocock and rhythmatician (source contributors)"
+  },
+  "repository": "https://github.com/rhythmatician/mattpocock-skills",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Jeff\u2019s Engineering Skills",
+        "shortDescription": "Engineering and writing skills",
+        "longDescription": "Specs, ticket planning, design interviews, PR review, architecture and productivity workflows adapted from Jeff\u2019s fork. Some diagnostics require the original Codex environment.",
+        "developerName": "rhythmatician / Matt Pocock",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Use to-spec to synthesize our conversation into a spec.",
+          "Review this PR using code-review.",
+          "Use grilling to stress-test my plan."
+        ]
+      }
+    }
+  }
+}
