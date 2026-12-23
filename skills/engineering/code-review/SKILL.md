@@ -87,7 +87,7 @@ For a small docs-only or similarly low-risk diff, direct inspection may exhaust 
 
 ### 5. Spawn the sub-agents in parallel
 
-Issue all applicable sub-agent calls together, in the foreground, and aggregate the reports they return. In Codex, pass `fork_turns: "none"` and `model: "gpt-6-luna"` explicitly in each `spawn_agent` call. If the user requests a different review model, pass that model instead.
+Issue all applicable sub-agent calls together, in the foreground, and aggregate the reports they return. In Codex, pass `fork_turns: "none"` and `model: "gpt-6-luna", reasoning_effort: "light"` explicitly in each `spawn_agent` call for Standards, Spec, and Health Regression. If the user requests a different review model, pass that model instead.
 
 Include this disposition rubric in every sub-agent prompt, alongside the axis-specific evidence requirements. Label each item separately.
 
